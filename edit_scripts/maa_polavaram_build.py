@@ -82,8 +82,6 @@ SHOTS = [
     ("7149fba0", "I", 0, 2.6, 1, 0.50, None),
     # --- ending ---
     ("5cd085a4", "L", 0.3, 3.0, 1.0, 0.5, None),
-    ("a0fdf399", "I", 0, 2.6, 1, 0.22, None),
-    ("179f4e19", "I", 0, 2.4, 1, 0.28, None),
     ("b6b21501", "L", 1.0, 5.0, 1.0, 0.5, None),
 ]
 
@@ -106,7 +104,7 @@ TRANS = {
     34: ("hblur", 0.35),
     36: ("fade", 0.5),
     38: ("fadeblack", 0.6),  # ending
-    41: ("fade", 0.9),       # final dissolve
+    39: ("fade", 0.9),       # final dissolve
 }
 
 
