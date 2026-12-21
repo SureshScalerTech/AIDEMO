@@ -29,13 +29,15 @@ GRADE = (
 
 
 def src(prefix):
+    if prefix.startswith("/"):
+        return prefix
     return glob.glob(f"{U}/{prefix}-*")[0]
 
 
 # kind: L = landscape video, P = portrait video (120fps slo-mo), I = photo
 # (id, kind, start_s, out_dur_s, speed (out/src), focus 0..1, section tag or None)
 SHOTS = [
-    # --- opening: kodi (roosters), dog, jama kaya, bike ride ---
+    # --- opening: kodi, dog, jama kaya, bike ride ---
     ("8b129f59", "P", 1.0, 3.0, 2.0, 0.6, "మా ఊరు"),
     ("84744499", "I", 0, 2.2, 1, 0.50, None),
     ("88803fba", "L", 2.0, 2.6, 1.0, 0.55, None),
@@ -43,9 +45,12 @@ SHOTS = [
     ("11563614", "L", 1.0, 2.8, 1.0, 0.45, None),
     ("b25449c0", "P", 0.5, 3.0, 1.5, 0.4, None),
     ("a3a87983", "L", 1.0, 3.0, 1.0, 0.6, None),
-    # --- school girls, vantena, Polavaram circle ---
-    ("9c344aa4", "L", 0.0, 2.8, 1.6, 0.5, None),
+    # --- on the way to Polavaram: vantena, then school girls ---
+    ("48c19100", "P", 0.2, 2.8, 2.0, 0.75, None),
     ("c67bebe9", "I", 0, 2.8, 1, 0.75, None),
+    ("9c344aa4", "L", 0.0, 2.8, 1.6, 0.5, None),
+    # --- Polavaram board, Polavaram circle ---
+    ("/tmp/claude-0/s/538277200167/scratchpad/edit/polavaram_sign.jpg", "I", 0, 2.6, 1, 0.5, None),
     ("77eeaa5b", "L", 0.4, 3.0, 1.0, 0.5, "పోలవరం"),
     # --- Pattiseema board, lift irrigation ---
     ("117dda9c", "L", 0.0, 3.2, 1.0, 0.45, "పట్టిసీమ"),
@@ -60,10 +65,12 @@ SHOTS = [
     ("c0f61972", "L", 2.0, 3.6, 1.0, 0.5, None),
     ("c0f61972", "L", 8.5, 3.0, 1.0, 0.5, None),
     ("3fb29cd7", "L", 0.0, 3.4, 1.0, 0.5, None),
-    # --- Pattiseema riverside, Godavari, ferry ---
+    # --- man walking to the ghat, then Godavari ---
+    ("3e1d89df", "L", 1.0, 3.0, 1.0, 0.5, None),
     ("a4ce1033", "L", 1.0, 3.0, 1.0, 0.5, "గోదావరి"),
     ("021268d1", "L", 1.0, 3.6, 1.0, 0.5, None),
     ("6f46afd9", "L", 0.0, 2.6, 1.0, 0.5, None),
+    # --- boating ---
     ("7b395658", "L", 1.0, 3.0, 1.0, 0.45, None),
     ("962cd530", "I", 0, 2.4, 1, 0.50, None),
     ("afe4ffb8", "L", 1.0, 2.6, 1.0, 0.5, None),
@@ -72,9 +79,7 @@ SHOTS = [
     ("e597a471", "I", 0, 2.4, 1, 0.75, None),
     ("b43fa8d3", "I", 0, 2.6, 1, 0.65, None),
     ("82a63e8f", "L", 0.5, 2.4, 1.0, 0.5, None),
-    ("3e1d89df", "L", 1.0, 2.8, 1.0, 0.5, None),
     # --- remaining village shots ---
-    ("48c19100", "P", 0.2, 2.8, 2.0, 0.75, None),
     ("a4a44ed4", "P", 0.2, 2.8, 2.0, 0.5, None),
     ("de12e58e", "L", 0.0, 3.0, 1.0, 0.5, None),
     ("de12e58e", "L", 5.6, 2.8, 1.0, 0.5, None),
@@ -88,23 +93,25 @@ SHOTS = [
 # transition INTO shot i (index of incoming shot): (xfade type, duration)
 CUT = ("fade", 1 / FPS)
 TRANS = {
-    4: ("hblur", 0.35),      # to the dog
+    4: ("hblur", 0.35),      # dog
     6: ("hblur", 0.35),      # bike ride
-    7: ("fade", 0.5),        # school girls
-    8: ("fade", 0.4),        # vantena
-    9: ("hblur", 0.35),      # Polavaram circle
-    10: ("zoomin", 0.5),     # Pattiseema board
-    13: ("hblur", 0.35),     # entering Pattiseema
-    16: ("fadewhite", 0.5),  # golden flash into Ramalayam
-    19: ("zoomin", 0.45),    # Hanuman
-    20: ("fadeblack", 0.6),  # riverside
-    23: ("hblur", 0.35),
-    28: ("fade", 0.4),
-    32: ("fadeblack", 0.6),  # village shots
-    34: ("hblur", 0.35),
-    36: ("fade", 0.5),
-    38: ("fadeblack", 0.6),  # ending
-    39: ("fade", 0.9),       # final dissolve
+    7: ("fade", 0.4),        # vantena
+    9: ("fade", 0.5),        # school girls
+    10: ("zoomin", 0.45),    # Polavaram board
+    11: ("hblur", 0.35),     # Polavaram circle
+    12: ("zoomin", 0.5),     # Pattiseema board
+    15: ("hblur", 0.35),     # entering Pattiseema
+    18: ("fadewhite", 0.5),  # golden flash into Ramalayam
+    21: ("zoomin", 0.45),    # Hanuman
+    22: ("fadeblack", 0.6),  # man walking to the ghat
+    23: ("fade", 0.4),       # Godavari
+    26: ("hblur", 0.35),     # boating
+    31: ("fade", 0.4),
+    34: ("fadeblack", 0.6),  # village shots
+    36: ("hblur", 0.35),
+    37: ("fade", 0.5),
+    39: ("fadeblack", 0.6),  # ending
+    40: ("fade", 0.9),       # final dissolve
 }
 
 
