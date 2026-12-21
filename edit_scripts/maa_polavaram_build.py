@@ -52,9 +52,8 @@ PLAN = [
     ("a3a87983", "L", 1.0, 2, 1.0, 0.6, None),
     ("48c19100", "P", 0.2, 2, 2.0, 0.75, None),
     ("c67bebe9", "I", 0, 2, 1, 0.75, None),
-    ("9c344aa4", "L", 0.0, 2, 1.35, 0.5, None),
-    ("/tmp/claude-0/s/538277200167/scratchpad/edit/polavaram_sign.jpg", "I", 0, 2, 1, 0.5, None),
-    ("77eeaa5b", "L", 0.4, 2, 1.0, 0.5, "పోలవరం"),
+    ("9c344aa4", "L", 0.0, 3, 1.35, 0.5, None),
+    ("77eeaa5b", "L", 0.4, 3, 1.0, 0.5, "పోలవరం"),
     ("117dda9c", "L", 0.3, 2, 1.0, 0.45, "పట్టిసీమ"),
     ("63a4e0b6", "L", 0.5, 2, 1.0, 0.4, None),
     ("1fc98d37", "P", 0.2, 2, 2.0, 0.65, None),
@@ -84,9 +83,9 @@ PLAN = [
 
 # transition INTO shot i, centred on the beat: (type, frames)
 TRANS = {
-    3: ("hblur", 9), 5: ("hblur", 9), 9: ("zoomin", 10), 11: ("zoomin", 10),
-    14: ("hblur", 9), 17: ("fadewhite", 10), 19: ("zoomin", 10), 21: ("fadeblack", 12),
-    24: ("hblur", 9), 31: ("fade", 10), 34: ("fadeblack", 12), 35: ("fade", 18),
+    3: ("hblur", 9), 5: ("hblur", 9), 10: ("zoomin", 10),
+    13: ("hblur", 9), 16: ("fadewhite", 10), 18: ("zoomin", 10), 20: ("fadeblack", 12),
+    23: ("hblur", 9), 30: ("fade", 10), 33: ("fadeblack", 12), 34: ("fade", 18),
 }
 
 
