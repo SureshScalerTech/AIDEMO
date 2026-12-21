@@ -35,84 +35,83 @@ def src(prefix):
 
 
 # kind: L = landscape video, P = portrait video (120fps slo-mo), I = photo
-# (id, kind, start_s, out_dur_s, speed (out/src), focus 0..1, section tag or None)
-SHOTS = [
-    # --- opening: kodi, dog, jama kaya, bike ride ---
-    ("8b129f59", "P", 1.0, 3.0, 2.0, 0.6, "మా ఊరు"),
-    ("84744499", "I", 0, 2.2, 1, 0.50, None),
-    ("88803fba", "L", 2.0, 2.6, 1.0, 0.55, None),
-    ("7966020a", "I", 0, 2.2, 1, 0.62, None),
-    ("11563614", "L", 1.0, 2.8, 1.0, 0.45, None),
-    ("b25449c0", "P", 0.5, 3.0, 1.5, 0.4, None),
-    ("a3a87983", "L", 1.0, 3.0, 1.0, 0.6, None),
-    # --- on the way to Polavaram: vantena, then school girls ---
-    ("48c19100", "P", 0.2, 2.8, 2.0, 0.75, None),
-    ("c67bebe9", "I", 0, 2.8, 1, 0.75, None),
-    ("9c344aa4", "L", 0.0, 2.8, 1.6, 0.5, None),
-    # --- Polavaram board, Polavaram circle ---
-    ("/tmp/claude-0/s/538277200167/scratchpad/edit/polavaram_sign.jpg", "I", 0, 2.6, 1, 0.5, None),
-    ("77eeaa5b", "L", 0.4, 3.0, 1.0, 0.5, "పోలవరం"),
-    # --- Pattiseema board, lift irrigation ---
-    ("117dda9c", "L", 0.0, 3.2, 1.0, 0.45, "పట్టిసీమ"),
-    ("63a4e0b6", "L", 0.5, 2.8, 1.0, 0.4, None),
-    ("1fc98d37", "P", 0.2, 3.0, 2.0, 0.65, None),
-    # --- entering Pattiseema ---
-    ("8cb1411f", "L", 1.0, 2.8, 1.0, 0.5, None),
-    ("ed56f620", "L", 0.3, 2.6, 1.0, 0.5, None),
-    ("6a30c4fa", "L", 0.0, 2.4, 1.0, 0.5, None),
-    # --- Ramalayam and statues ---
-    ("7c8eaf7c", "L", 0.5, 3.0, 1.0, 0.35, "శ్రీ రామాలయం"),
-    ("c0f61972", "L", 2.0, 3.6, 1.0, 0.5, None),
-    ("c0f61972", "L", 8.5, 3.0, 1.0, 0.5, None),
-    ("3fb29cd7", "L", 0.0, 3.4, 1.0, 0.5, None),
-    # --- man walking to the ghat, then Godavari ---
-    ("3e1d89df", "L", 1.0, 3.0, 1.0, 0.5, None),
-    ("a4ce1033", "L", 1.0, 3.0, 1.0, 0.5, "గోదావరి"),
-    ("021268d1", "L", 1.0, 3.6, 1.0, 0.5, None),
-    ("6f46afd9", "L", 0.0, 2.6, 1.0, 0.5, None),
-    # --- boating ---
-    ("7b395658", "L", 1.0, 3.0, 1.0, 0.45, None),
-    ("962cd530", "I", 0, 2.4, 1, 0.50, None),
-    ("afe4ffb8", "L", 1.0, 2.6, 1.0, 0.5, None),
-    ("033ed57e", "P", 1.2, 3.0, 2.0, 0.45, None),
-    ("7a62d14c", "L", 0.5, 2.5, 1.0, 0.5, None),
-    ("e597a471", "I", 0, 2.4, 1, 0.75, None),
-    ("b43fa8d3", "I", 0, 2.6, 1, 0.65, None),
-    ("82a63e8f", "L", 0.5, 2.4, 1.0, 0.5, None),
-    # --- remaining village shots ---
-    ("a4a44ed4", "P", 0.2, 2.8, 2.0, 0.5, None),
-    ("de12e58e", "L", 0.0, 3.0, 1.0, 0.5, None),
-    ("de12e58e", "L", 5.6, 2.8, 1.0, 0.5, None),
-    ("9b0302a2", "I", 0, 2.8, 1, 0.50, None),
-    ("7149fba0", "I", 0, 2.6, 1, 0.50, None),
-    # --- ending ---
-    ("5cd085a4", "L", 0.3, 3.0, 1.0, 0.5, None),
-    ("b6b21501", "L", 1.0, 5.0, 1.0, 0.5, None),
+SONG = "/root/.claude/uploads/bf927586-6788-5529-bb6b-345f8c9da0f7/b5ad087d-ReelAudio-47758.mp3"
+SONG_LEN = 49.58
+BEAT = 0.70
+FIRST_CUT = 1.94          # first cut lands on a beat (first beat 0.54 + 2 beats)
+END_LEN = 1.8             # end card at the very end of the song
+WINDOW_END = SONG_LEN - END_LEN
+
+# (id, kind, start_s, beats, speed, focus, tag); beats=None means "fill to the end"
+PLAN = [
+    ("8b129f59", "P", 1.0, 0, 2.0, 0.6, "మా ఊరు"),   # title shot, 0 -> FIRST_CUT
+    ("84744499", "I", 0, 1, 1, 0.50, None),
+    ("88803fba", "L", 2.0, 1, 1.0, 0.55, None),
+    ("11563614", "L", 1.0, 2, 1.0, 0.45, None),
+    ("b25449c0", "P", 0.5, 2, 1.5, 0.4, None),
+    ("a3a87983", "L", 1.0, 2, 1.0, 0.6, None),
+    ("48c19100", "P", 0.2, 2, 2.0, 0.75, None),
+    ("c67bebe9", "I", 0, 2, 1, 0.75, None),
+    ("9c344aa4", "L", 0.0, 2, 1.35, 0.5, None),
+    ("/tmp/claude-0/s/538277200167/scratchpad/edit/polavaram_sign.jpg", "I", 0, 2, 1, 0.5, None),
+    ("77eeaa5b", "L", 0.4, 2, 1.0, 0.5, "పోలవరం"),
+    ("117dda9c", "L", 0.3, 2, 1.0, 0.45, "పట్టిసీమ"),
+    ("63a4e0b6", "L", 0.5, 2, 1.0, 0.4, None),
+    ("1fc98d37", "P", 0.2, 2, 2.0, 0.65, None),
+    ("8cb1411f", "L", 1.0, 2, 1.0, 0.5, None),
+    ("ed56f620", "L", 0.5, 1, 1.0, 0.5, None),
+    ("6a30c4fa", "L", 0.5, 1, 1.0, 0.5, None),
+    ("7c8eaf7c", "L", 0.5, 2, 1.0, 0.35, "శ్రీ రామాలయం"),
+    ("c0f61972", "L", 2.0, 3, 1.0, 0.5, None),
+    ("3fb29cd7", "L", 0.0, 3, 1.0, 0.5, None),
+    ("3e1d89df", "L", 1.0, 2, 1.0, 0.5, None),
+    ("a4ce1033", "L", 1.0, 2, 1.0, 0.5, "గోదావరి"),
+    ("021268d1", "L", 1.0, 2, 1.0, 0.5, None),
+    ("6f46afd9", "L", 0.0, 2, 1.0, 0.5, None),
+    ("7b395658", "L", 1.0, 2, 1.0, 0.45, None),
+    ("962cd530", "I", 0, 1, 1, 0.50, None),
+    ("afe4ffb8", "L", 1.0, 1, 1.0, 0.5, None),
+    ("033ed57e", "P", 1.2, 2, 2.0, 0.45, None),
+    ("7a62d14c", "L", 0.5, 2, 1.0, 0.5, None),
+    ("e597a471", "I", 0, 1, 1, 0.75, None),
+    ("b43fa8d3", "I", 0, 1, 1, 0.65, None),
+    ("a4a44ed4", "P", 0.2, 2, 2.0, 0.5, None),
+    ("de12e58e", "L", 0.0, 2, 1.0, 0.5, None),
+    ("9b0302a2", "I", 0, 2, 1, 0.50, None),
+    ("5cd085a4", "L", 0.3, 2, 1.0, 0.5, None),
+    ("b6b21501", "L", 1.0, None, 1.0, 0.5, None),
 ]
 
-# transition INTO shot i (index of incoming shot): (xfade type, duration)
-CUT = ("fade", 1 / FPS)
+# transition INTO shot i, centred on the beat: (type, frames)
 TRANS = {
-    4: ("hblur", 0.35),      # dog
-    6: ("hblur", 0.35),      # bike ride
-    7: ("fade", 0.4),        # vantena
-    9: ("fade", 0.5),        # school girls
-    10: ("zoomin", 0.45),    # Polavaram board
-    11: ("hblur", 0.35),     # Polavaram circle
-    12: ("zoomin", 0.5),     # Pattiseema board
-    15: ("hblur", 0.35),     # entering Pattiseema
-    18: ("fadewhite", 0.5),  # golden flash into Ramalayam
-    21: ("zoomin", 0.45),    # Hanuman
-    22: ("fadeblack", 0.6),  # man walking to the ghat
-    23: ("fade", 0.4),       # Godavari
-    26: ("hblur", 0.35),     # boating
-    31: ("fade", 0.4),
-    34: ("fadeblack", 0.6),  # village shots
-    36: ("hblur", 0.35),
-    37: ("fade", 0.5),
-    39: ("fadeblack", 0.6),  # ending
-    40: ("fade", 0.9),       # final dissolve
+    3: ("hblur", 9), 5: ("hblur", 9), 9: ("zoomin", 10), 11: ("zoomin", 10),
+    14: ("hblur", 9), 17: ("fadewhite", 10), 19: ("zoomin", 10), 21: ("fadeblack", 12),
+    24: ("hblur", 9), 31: ("fade", 10), 34: ("fadeblack", 12), 35: ("fade", 18),
 }
+
+
+def _timeline():
+    cuts = [0.0, FIRST_CUT]
+    for sh in PLAN[1:-1]:
+        cuts.append(cuts[-1] + sh[3] * BEAT)
+    cuts.append(WINDOW_END)           # end of last shot
+    shots = []
+    for i, sh in enumerate(PLAN):
+        d_in = TRANS.get(i, (None, 0))[1]
+        d_out = TRANS.get(i + 1, (None, 0))[1] if i + 1 < len(PLAN) else 0
+        f0 = round(cuts[i] * 30) - (d_in + 1) // 2
+        f1 = round(cuts[i + 1] * 30) + d_out // 2
+        if i == 0:
+            f0 = 0
+        if i == len(PLAN) - 1:
+            f1 = round(WINDOW_END * 30)
+        shots.append((sh[0], sh[1], sh[2], (f1 - f0) / 30, sh[4], sh[5], sh[6]))
+    return shots
+
+
+SHOTS = _timeline()
+TRANS = {k: (t, f / 30) for k, (t, f) in TRANS.items()}
+
 
 
 def run(cmd):
@@ -239,7 +238,7 @@ def assets():
 
 
 def compose(window, starts, total, tags):
-    end_len = 3.0
+    end_len = END_LEN
     full = total + end_len
     inputs = ["-i", window, "-loop", "1", "-i", f"{W}/mask.png",
               "-loop", "1", "-i", f"{W}/outline.png", "-loop", "1", "-i", f"{W}/title.png",
@@ -267,19 +266,22 @@ def compose(window, starts, total, tags):
         if not shot[6]:
             continue
         t0 = starts[i] + 0.3
-        t1 = t0 + 2.6
+        t1 = t0 + 1.8
         inputs += ["-loop", "1", "-i", tags[shot[6]]]
         fc.append(f"[{n}:v]format=rgba,trim=0:{full:.2f},fade=in:st={t0:.2f}:d=0.4:alpha=1,"
                   f"fade=out:st={t1 - 0.4:.2f}:d=0.4:alpha=1[t{n}]")
         fc.append(f"[{last}][t{n}]overlay=0:0:enable='between(t,{t0:.2f},{t1:.2f})'[k{n}]")
         last = f"k{n}"
         n += 1
+    inputs += ["-i", SONG]
+    song_idx = n
     fc.append(f"[{last}]noise=alls=6:allf=t,fade=in:st=0:d=0.6,fade=out:st={full - 0.8:.2f}:d=0.8,"
               f"format=yuv420p[v]")
-    out = os.path.join(W, "maa_polavaram_2min.mp4")
+    out = os.path.join(W, "maa_polavaram_song.mp4")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]",
          "-t", f"{full:.2f}", "-r", str(FPS), "-c:v", "libx264", "-crf", "20", "-preset", "medium",
-         "-maxrate", "14M", "-bufsize", "28M", "-movflags", "+faststart", "-an", out])
+         "-maxrate", "14M", "-bufsize", "28M", "-movflags", "+faststart",
+         "-map", f"{song_idx}:a", "-c:a", "aac", "-b:a", "192k", out])
     return out, full
 
 
