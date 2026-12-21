@@ -35,7 +35,15 @@ def src(prefix):
 # kind: L = landscape video, P = portrait video (120fps slo-mo), I = photo
 # (id, kind, start_s, out_dur_s, speed (out/src), focus 0..1, section tag or None)
 SHOTS = [
-    # --- opening: school girls, cooking, Polavaram circle ---
+    # --- opening: kodi (roosters), dog, jama kaya, bike ride ---
+    ("8b129f59", "P", 1.0, 3.0, 2.0, 0.6, "మా ఊరు"),
+    ("84744499", "I", 0, 2.2, 1, 0.50, None),
+    ("88803fba", "L", 2.0, 2.6, 1.0, 0.55, None),
+    ("7966020a", "I", 0, 2.2, 1, 0.62, None),
+    ("11563614", "L", 1.0, 2.8, 1.0, 0.45, None),
+    ("b25449c0", "P", 0.5, 3.0, 1.5, 0.4, None),
+    ("a3a87983", "L", 1.0, 3.0, 1.0, 0.6, None),
+    # --- school girls, vantena, Polavaram circle ---
     ("9c344aa4", "L", 0.0, 2.8, 1.6, 0.5, None),
     ("c67bebe9", "I", 0, 2.8, 1, 0.75, None),
     ("77eeaa5b", "L", 0.4, 3.0, 1.0, 0.5, "పోలవరం"),
@@ -65,15 +73,9 @@ SHOTS = [
     ("b43fa8d3", "I", 0, 2.6, 1, 0.65, None),
     ("82a63e8f", "L", 0.5, 2.4, 1.0, 0.5, None),
     ("3e1d89df", "L", 1.0, 2.8, 1.0, 0.5, None),
-    # --- village life ---
-    ("48c19100", "P", 0.2, 2.8, 2.0, 0.75, "మా ఊరు"),
+    # --- remaining village shots ---
+    ("48c19100", "P", 0.2, 2.8, 2.0, 0.75, None),
     ("a4a44ed4", "P", 0.2, 2.8, 2.0, 0.5, None),
-    ("8b129f59", "P", 1.0, 2.8, 2.0, 0.6, None),
-    ("84744499", "I", 0, 2.2, 1, 0.50, None),
-    ("88803fba", "L", 2.0, 2.6, 1.0, 0.55, None),
-    ("7966020a", "I", 0, 2.2, 1, 0.62, None),
-    ("11563614", "L", 1.0, 2.6, 1.0, 0.45, None),
-    ("a3a87983", "L", 1.0, 2.8, 1.0, 0.6, None),
     ("de12e58e", "L", 0.0, 3.0, 1.0, 0.5, None),
     ("de12e58e", "L", 5.6, 2.8, 1.0, 0.5, None),
     ("9b0302a2", "I", 0, 2.8, 1, 0.50, None),
@@ -88,21 +90,23 @@ SHOTS = [
 # transition INTO shot i (index of incoming shot): (xfade type, duration)
 CUT = ("fade", 1 / FPS)
 TRANS = {
-    1: ("fade", 0.5),
-    2: ("hblur", 0.35),      # whip into Polavaram circle
-    3: ("zoomin", 0.5),      # into Pattiseema board
-    6: ("hblur", 0.35),      # entering Pattiseema
-    9: ("fadewhite", 0.5),   # golden flash into Ramalayam
-    12: ("zoomin", 0.45),    # Hanuman
-    13: ("fadeblack", 0.6),  # into riverside
-    16: ("hblur", 0.35),
-    21: ("fade", 0.4),
-    25: ("fadeblack", 0.6),  # into village life
-    29: ("hblur", 0.35),
-    33: ("hblur", 0.35),
-    35: ("fade", 0.5),
-    37: ("fadeblack", 0.6),  # into ending
-    40: ("fade", 0.9),       # final dissolve
+    4: ("hblur", 0.35),      # to the dog
+    6: ("hblur", 0.35),      # bike ride
+    7: ("fade", 0.5),        # school girls
+    8: ("fade", 0.4),        # vantena
+    9: ("hblur", 0.35),      # Polavaram circle
+    10: ("zoomin", 0.5),     # Pattiseema board
+    13: ("hblur", 0.35),     # entering Pattiseema
+    16: ("fadewhite", 0.5),  # golden flash into Ramalayam
+    19: ("zoomin", 0.45),    # Hanuman
+    20: ("fadeblack", 0.6),  # riverside
+    23: ("hblur", 0.35),
+    28: ("fade", 0.4),
+    32: ("fadeblack", 0.6),  # village shots
+    34: ("hblur", 0.35),
+    36: ("fade", 0.5),
+    38: ("fadeblack", 0.6),  # ending
+    41: ("fade", 0.9),       # final dissolve
 }
 
 
