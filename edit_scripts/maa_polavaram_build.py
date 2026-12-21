@@ -35,23 +35,27 @@ def src(prefix):
 # kind: L = landscape video, P = portrait video (120fps slo-mo), I = photo
 # (id, kind, start_s, out_dur_s, speed (out/src), focus 0..1, section tag or None)
 SHOTS = [
-    # --- morning roads ---
-    ("de12e58e", "L", 0.0, 3.4, 1.0, 0.5, None),
-    ("de12e58e", "L", 5.6, 2.8, 1.0, 0.5, None),
-    ("77eeaa5b", "L", 0.4, 2.6, 1.0, 0.5, None),
-    ("a3a87983", "L", 1.0, 2.8, 1.0, 0.6, None),
-    ("9c344aa4", "L", 0.0, 2.4, 1.35, 0.5, None),
-    ("ed56f620", "L", 0.3, 2.6, 1.0, 0.5, None),
-    ("8cb1411f", "L", 1.0, 2.6, 1.0, 0.5, None),
-    ("6a30c4fa", "L", 0.0, 2.4, 1.0, 0.5, None),
-    # --- Pattiseema ---
-    ("117dda9c", "L", 0.0, 3.0, 1.0, 0.45, "పట్టిసీమ"),
-    ("63a4e0b6", "L", 0.5, 2.6, 1.0, 0.4, None),
+    # --- opening: school girls, cooking, Polavaram circle ---
+    ("9c344aa4", "L", 0.0, 2.8, 1.6, 0.5, None),
+    ("c67bebe9", "I", 0, 2.8, 1, 0.75, None),
+    ("77eeaa5b", "L", 0.4, 3.0, 1.0, 0.5, "పోలవరం"),
+    # --- Pattiseema board, lift irrigation ---
+    ("117dda9c", "L", 0.0, 3.2, 1.0, 0.45, "పట్టిసీమ"),
+    ("63a4e0b6", "L", 0.5, 2.8, 1.0, 0.4, None),
     ("1fc98d37", "P", 0.2, 3.0, 2.0, 0.65, None),
-    ("a4ce1033", "L", 1.0, 3.0, 1.0, 0.5, None),
-    ("021268d1", "L", 1.0, 3.4, 1.0, 0.5, None),
-    # --- Godavari & ferry ---
-    ("6f46afd9", "L", 0.0, 2.6, 1.0, 0.5, "గోదావరి"),
+    # --- entering Pattiseema ---
+    ("8cb1411f", "L", 1.0, 2.8, 1.0, 0.5, None),
+    ("ed56f620", "L", 0.3, 2.6, 1.0, 0.5, None),
+    ("6a30c4fa", "L", 0.0, 2.4, 1.0, 0.5, None),
+    # --- Ramalayam and statues ---
+    ("7c8eaf7c", "L", 0.5, 3.0, 1.0, 0.35, "శ్రీ రామాలయం"),
+    ("c0f61972", "L", 2.0, 3.6, 1.0, 0.5, None),
+    ("c0f61972", "L", 8.5, 3.0, 1.0, 0.5, None),
+    ("3fb29cd7", "L", 0.0, 3.4, 1.0, 0.5, None),
+    # --- Pattiseema riverside, Godavari, ferry ---
+    ("a4ce1033", "L", 1.0, 3.0, 1.0, 0.5, "గోదావరి"),
+    ("021268d1", "L", 1.0, 3.6, 1.0, 0.5, None),
+    ("6f46afd9", "L", 0.0, 2.6, 1.0, 0.5, None),
     ("7b395658", "L", 1.0, 3.0, 1.0, 0.45, None),
     ("962cd530", "I", 0, 2.4, 1, 0.50, None),
     ("afe4ffb8", "L", 1.0, 2.6, 1.0, 0.5, None),
@@ -61,51 +65,44 @@ SHOTS = [
     ("b43fa8d3", "I", 0, 2.6, 1, 0.65, None),
     ("82a63e8f", "L", 0.5, 2.4, 1.0, 0.5, None),
     ("3e1d89df", "L", 1.0, 2.8, 1.0, 0.5, None),
-    # --- devotion ---
-    ("7c8eaf7c", "L", 0.5, 2.8, 1.0, 0.35, "శ్రీ రామాలయం"),
-    ("c0f61972", "L", 2.0, 3.4, 1.0, 0.5, None),
-    ("c0f61972", "L", 8.5, 2.8, 1.0, 0.5, None),
-    ("3fb29cd7", "L", 0.0, 3.4, 1.0, 0.5, None),
     # --- village life ---
     ("48c19100", "P", 0.2, 2.8, 2.0, 0.75, "మా ఊరు"),
-    ("c67bebe9", "I", 0, 2.6, 1, 0.75, None),
     ("a4a44ed4", "P", 0.2, 2.8, 2.0, 0.5, None),
     ("8b129f59", "P", 1.0, 2.8, 2.0, 0.6, None),
     ("84744499", "I", 0, 2.2, 1, 0.50, None),
     ("88803fba", "L", 2.0, 2.6, 1.0, 0.55, None),
     ("7966020a", "I", 0, 2.2, 1, 0.62, None),
     ("11563614", "L", 1.0, 2.6, 1.0, 0.45, None),
+    ("a3a87983", "L", 1.0, 2.8, 1.0, 0.6, None),
+    ("de12e58e", "L", 0.0, 3.0, 1.0, 0.5, None),
+    ("de12e58e", "L", 5.6, 2.8, 1.0, 0.5, None),
     ("9b0302a2", "I", 0, 2.8, 1, 0.50, None),
     ("7149fba0", "I", 0, 2.6, 1, 0.50, None),
-    # --- us, riverside, sunset ---
+    # --- ending ---
     ("5cd085a4", "L", 0.3, 3.0, 1.0, 0.5, None),
     ("a0fdf399", "I", 0, 2.6, 1, 0.22, None),
     ("179f4e19", "I", 0, 2.4, 1, 0.28, None),
-    ("bf4bdde5", "P", 0.5, 3.0, 2.0, 0.6, None),
-    ("3f96f504", "I", 0, 2.2, 1, 0.48, None),
-    ("1131434d", "P", 0.0, 3.4, 2.0, 0.45, None),
-    ("b6b21501", "L", 1.0, 4.6, 1.0, 0.5, None),
+    ("b6b21501", "L", 1.0, 5.0, 1.0, 0.5, None),
 ]
 
 # transition INTO shot i (index of incoming shot): (xfade type, duration)
 CUT = ("fade", 1 / FPS)
 TRANS = {
-    1: ("fade", 0.6),        # misty dissolve
-    2: ("hblur", 0.35),      # whip
-    5: ("hblur", 0.35),
-    8: ("zoomin", 0.5),      # into Pattiseema
-    11: ("hblur", 0.35),
-    13: ("fadeblack", 0.6),  # into Godavari
+    1: ("fade", 0.5),
+    2: ("hblur", 0.35),      # whip into Polavaram circle
+    3: ("zoomin", 0.5),      # into Pattiseema board
+    6: ("hblur", 0.35),      # entering Pattiseema
+    9: ("fadewhite", 0.5),   # golden flash into Ramalayam
+    12: ("zoomin", 0.45),    # Hanuman
+    13: ("fadeblack", 0.6),  # into riverside
     16: ("hblur", 0.35),
-    20: ("fade", 0.4),
-    23: ("fadewhite", 0.5),  # golden flash into temple
-    26: ("zoomin", 0.45),
-    27: ("fadeblack", 0.6),  # into village life
-    32: ("hblur", 0.35),
+    21: ("fade", 0.4),
+    25: ("fadeblack", 0.6),  # into village life
+    29: ("hblur", 0.35),
+    33: ("hblur", 0.35),
     35: ("fade", 0.5),
     37: ("fadeblack", 0.6),  # into ending
-    42: ("fade", 0.6),
-    43: ("fade", 0.9),       # final dissolve
+    40: ("fade", 0.9),       # final dissolve
 }
 
 
